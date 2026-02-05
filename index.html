@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agentic Honey-Pot – Web</title>
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <div class="brandbar">
+    <div class="brand">
+      <div class="title">Agentic Honey-Pot</div>
+      <div class="tag">Scam detection and autonomous engagement</div>
+    </div>
+    <a class="docs-link" href="/docs" target="_blank">API Docs →</a>
+  </div>
+
+  <div class="container">
+    <header>
+      <h1>Agentic Honey-Pot</h1>
+      <p class="subtitle">Scam detection and autonomous engagement</p>
+    </header>
+
+    <section class="settings">
+      <div class="field">
+        <label>API Key (X-Api-Key)</label>
+        <input id="apiKey" type="password" placeholder="Enter API key" />
+      </div>
+      <div class="field">
+        <label>Conversation ID</label>
+        <input id="conversationId" type="text" placeholder="conv-123" />
+      </div>
+      <button id="saveSettings">Save Settings</button>
+      <span id="saveStatus" class="muted"></span>
+    </section>
+
+    <section class="main-grid">
+      <div class="left">
+        <div class="chat">
+          <div id="messages" class="messages"></div>
+          <form id="messageForm" class="composer">
+            <input id="messageInput" type="text" placeholder="Type a message to the scammer..." required />
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+      <div class="right">
+        <div class="results">
+          <h2>Detection & Intelligence</h2>
+          <pre id="resultJson" class="json"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="guidelines">
+      <h2>Competition Guidelines</h2>
+      <p class="muted">This project follows the Agentic Honey-Pot problem definition. Use this as a checklist before submission.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Problem Definition</h3>
+          <ul>
+            <li>Detect scam intent from incoming messages.</li>
+            <li>Autonomous agent continues the conversation post-detection.</li>
+            <li>Extract actionable intel: bank accounts, UPI IDs, phishing URLs.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>API Input Format</h3>
+          <pre class="json small">{
+  "message": "string",
+  "conversation_id": "string",
+  "metadata": {}
+}</pre>
+          <p class="muted">Header: <code>X-Api-Key</code> must be provided.</p>
+        </div>
+        <div class="card">
+          <h3>Response Structure</h3>
+          <pre class="json small">{
+  "success": true,
+  "message": "processed",
+  "data": {
+    "response": "assistant reply (if scam)",
+    "conversation_id": "conv-123",
+    "scam_detected": true,
+    "extracted_intel": { ... },
+    "metrics": { ... }
+  }
+}</pre>
+        </div>
+        <div class="card">
+          <h3>Processing Expectations</h3>
+          <ul>
+            <li>Accept messages via API.</li>
+            <li>Support multi-turn history.</li>
+            <li>Detect scam without exposing detection.</li>
+            <li>Engage autonomously post-detection.</li>
+            <li>Return structured intelligence with low latency.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Agent Responsibilities</h3>
+          <ul>
+            <li>Maintain believable human persona.</li>
+            <li>Use reasoning, memory, self-correction.</li>
+            <li>Never reveal detection or AI identity.</li>
+            <li>Extract UPI, bank numbers, phishing URLs.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Evaluation & Metrics</h3>
+          <ul>
+            <li>Detection accuracy.</li>
+            <li>Engagement duration and turns.</li>
+            <li>Quality and completeness of intel.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>
+        API Docs: <a href="/docs" target="_blank">/docs</a>
+      </p>
+    </section>
+
+    <footer>
+      <span class="muted">/web UI calls /api/v1/webhook/message on this server</span>
+    </footer>
+  </div>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>
